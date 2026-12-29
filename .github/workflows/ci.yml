@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uvx --from build pyproject-build --sdist --wheel
       - run: uvx twine check dist/*
       - uses: actions/upload-artifact@v7.0.2
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv run --with=pytest-github-actions-annotate-failures --group test pytest -m "not cli" --cov-report=xml --cov-report=term
@@ -47,7 +47,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv run --with=pytest-github-actions-annotate-failures --group=test --extra=cli pytest -m "cli" --cov-report=xml --cov-report=term
       - uses: codecov/codecov-action@v7.2.0
         with:
